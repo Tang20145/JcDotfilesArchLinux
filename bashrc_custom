@@ -1,0 +1,17 @@
+#!/bin/bash
+
+# 我自定义的个性化终端启动脚本
+
+# 只在图形终端显示fastfetch，TTY不显示
+if [[ $- == *i* ]]; then  # 确保是交互式shell
+    if tty | grep -q pts; then  # 如果是图形终端（pts）
+	# 个性化命令
+	alias lsd='eza --icons' 
+	alias pool='clear && asciiquarium' # 鱼缸
+
+	# fastfetch
+	echo ""
+        fastfetch --key-type icon --chafa-fg-only \
+		-c $HOME/Documents/dotfiles/fastfetch/presets/examples/28.jsonc
+    fi
+fi
